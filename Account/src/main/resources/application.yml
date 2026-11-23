@@ -17,6 +17,12 @@ spring:
       mode: always
   config:
     import: "optional:configserver:http://localhost:8071/"
+  http:
+    serviceclient:
+      loans:
+        base-url: lb://loans 
+      cards:
+        base-url: lb://cards 
 
 management:
   endpoints:
@@ -44,5 +50,10 @@ info:
     name: "accounts"
     description: "Anubhav's' Accounts Application"
     version: "1.0.0"
-        
+
+logging:
+  level:
+    com:
+      example:
+        accounts: DEBUG        
 
